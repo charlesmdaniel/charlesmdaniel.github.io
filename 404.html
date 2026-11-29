@@ -1,22 +1,20 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Charles M. Daniel</title>
-<link rel="canonical" href="https://charlesmdaniel.com/">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Charles M. Daniel</title><link rel="canonical" href="https://charlesmdaniel.com/">
 <style>
-* { box-sizing: border-box; }
-html, body { margin: 0; width: 100%; min-height: 100%; background: #000; }
-body { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 16px; }
-a { display: block; width: min(88vw, 82vh, 720px); width: min(88vw, 82svh, 720px); line-height: 0; outline-offset: 8px; touch-action: manipulation; }
-a:focus-visible { outline: 3px solid #fff; }
-img { display: block; width: 100%; height: auto; }
-</style>
-</head>
-<body>
-<a href="https://youtu.be/7RKTSMNEXz0" aria-label="Watch Charles M. Daniel on YouTube">
-<img src="/cover-art.jpg" alt="Charles M. Daniel artwork: Make. Take. Break. Skate. Hate. Fate?" width="1170" height="1169">
-</a>
-</body>
-</html>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#101c28;overflow:hidden}body{display:grid;place-items:center;min-height:100svh}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}a{position:relative;display:block;width:min(62vw,62svh,520px);line-height:0;box-shadow:0 12px 65px #000b;outline-offset:8px;touch-action:manipulation;transition:transform .25s}a:hover{transform:scale(1.025)}a:focus-visible{outline:3px solid white}img{display:block;width:100%;height:auto}@media(max-width:600px){a{width:min(76vw,58svh)}}@media(prefers-reduced-motion:reduce){a{transition:none}}
+</style></head><body>
+<canvas id="storm" aria-hidden="true"></canvas>
+<a href="https://open.spotify.com/artist/52MK6J2rZtudor6e3MljRH?si=NGQBvlIUQy6iinjE0xg65w" aria-label="Listen to Charles M. Daniel on Spotify"><img src="/cover-art.jpg" width="1024" height="1024" alt="Crowned skeleton artwork"></a>
+<script>
+const c=document.getElementById('storm'),g=c.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,dpr;function resize(){dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);if(reduced)draw(0)}addEventListener('resize',resize);
+function wave(x,t,j){let p=x/W;return Math.sin(p*13+j*1.8-t*(1+j*.035))*.48+Math.sin(p*25+j*.9+t*.85)*.24+Math.sin(p*43-j*2-t*1.3)*.14+Math.sin(p*71+j*3+t*2)*.07}
+function draw(ms){let t=ms*.001;let sky=g.createLinearGradient(0,0,0,H*.6);sky.addColorStop(0,'#080d18');sky.addColorStop(.55,'#344454');sky.addColorStop(1,'#78848a');g.fillStyle=sky;g.fillRect(0,0,W,H);
+for(let k=0;k<18;k++){let x=((k*.173+t*.009)%1.4-.2)*W,y=H*(.06+(k%5)*.065),r=W*(.18+(k%3)*.07);let cloud=g.createRadialGradient(x,y,0,x,y,r);cloud.addColorStop(0,'rgba(5,11,20,.68)');cloud.addColorStop(1,'rgba(5,11,20,0)');g.fillStyle=cloud;g.fillRect(x-r,y-r,r*2,r*2)}
+let horizon=H*.36;
+for(let j=0;j<32;j++){let z=j/31,base=horizon+H*.72*Math.pow(z,1.5),amp=H*(.007+.12*z*z),step=Math.max(2,W/350);g.beginPath();g.moveTo(-step,H);for(let x=-step;x<=W+step;x+=step)g.lineTo(x,base+amp*wave(x,t,j));g.lineTo(W+step,H);g.closePath();let sea=g.createLinearGradient(0,base-amp,0,base+amp*2+15);sea.addColorStop(0,'rgb('+Math.round(46-22*z)+','+Math.round(81-34*z)+','+Math.round(95-30*z)+')');sea.addColorStop(.45,'#172f3c');sea.addColorStop(1,'#08151e');g.fillStyle=sea;g.fill();g.beginPath();for(let x=0;x<=W;x+=step){let v=wave(x,t,j),y=base+amp*v;if(x===0||v>-.23)g.moveTo(x,y);else g.lineTo(x,y)}g.strokeStyle='rgba(205,226,225,'+(.12+.57*z)+')';g.lineWidth=.7+z*2.6;g.stroke();
+for(let k=0;k<80;k++){let x=((Math.sin(k*77.13+j*17.7)*.5+.5)*W+t*(8+z*25))%W,v=wave(x,t,j);if(v<-.34){let y=base+amp*v;g.fillStyle='rgba(222,239,237,'+(.1+z*.3)+')';g.fillRect(x,y-((k%7)*z),1+z*2,1+z)}}}
+g.strokeStyle='rgba(185,207,225,.19)';g.lineWidth=.8;g.beginPath();for(let i=0;i<180;i++){let x=((i*137.17+t*240)% (W+100))-50,y=(i*79.31+t*610)%H;g.moveTo(x,y);g.lineTo(x-12,y+28)}g.stroke();
+let vignette=g.createRadialGradient(W*.5,H*.5,Math.min(W,H)*.15,W*.5,H*.5,Math.max(W,H)*.73);vignette.addColorStop(0,'#0000');vignette.addColorStop(1,'#0009');g.fillStyle=vignette;g.fillRect(0,0,W,H);if(!reduced)requestAnimationFrame(draw)}
+resize();if(!reduced)requestAnimationFrame(draw);
+</script></body></html>
