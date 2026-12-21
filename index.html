@@ -125,51 +125,6 @@
         radial-gradient(circle at center, rgba(0,0,0,0) 35%, rgba(0,0,0,0.28) 70%, rgba(0,0,0,0.6) 100%);
     }
 
-    .content {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    a.art-link {
-      display: block;
-      width: min(60vw, 60svh, 520px);
-      line-height: 0;
-      text-decoration: none;
-      outline-offset: 8px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-      box-shadow:
-        0 22px 70px rgba(0,0,0,0.60),
-        0 0 30px rgba(255,255,255,0.04);
-    }
-
-    a.art-link:hover {
-      transform: scale(1.02);
-      box-shadow:
-        0 28px 85px rgba(0,0,0,0.68),
-        0 0 38px rgba(255,255,255,0.06);
-    }
-
-    a.art-link:focus-visible {
-      outline: 3px solid #ffffff;
-    }
-
-    a.art-link img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    @media (max-width: 700px) {
-      a.art-link {
-        width: min(78vw, 78svh, 420px);
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .bg-video {
         animation: none;
@@ -202,19 +157,6 @@
     <div class="vignette"></div>
   </div>
 
-  <main class="content">
-    <a
-      class="art-link"
-      href="https://open.spotify.com/artist/52MK6J2rZtudor6e3MljRH?si=NGQBvlIUQy6iinjE0xg65w"
-      aria-label="Listen to Charles M. Daniel on Spotify"
-    >
-      <img
-        src="/thesis-photo.jpg"
-        alt="Thesis artwork"
-        width="1400"
-        height="1400"
-      >
-    </a>
-  </main>
+
 </body>
 </html>
