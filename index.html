@@ -135,6 +135,46 @@
         opacity: 0.08;
       }
     }
+
+    .music-links {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: min(90vw, 500px);
+    }
+
+    .music-links a {
+      display: grid;
+      place-items: center;
+      min-height: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      background: rgba(2, 5, 8, 0.65);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .music-links a:hover,
+    .music-links a:focus-visible {
+      background: white;
+      color: #020508;
+    }
+
+    .music-links a:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .music-links {
+        grid-template-columns: 1fr;
+        width: min(80vw, 240px);
+      }
+    }
   </style>
 </head>
 <body>
@@ -157,6 +197,10 @@
     <div class="vignette"></div>
   </div>
 
-
+  <nav class="music-links" aria-label="Music platforms">
+    <a href="https://open.spotify.com/artist/52MK6J2rZtudor6e3MljRH?si=3ahhUzDgTTOyffUuF_iAjQ&amp;utm_source=copy-link">Spotify</a>
+    <a href="https://youtube.com/@charlesmdaniel?si=GdU57_X5N8Y7HZk1">YouTube</a>
+    <a href="https://cmdaniel.bandcamp.com">BandCamp</a>
+  </nav>
 </body>
 </html>
