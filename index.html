@@ -142,26 +142,33 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      width: min(90vw, 500px);
+      width: min(90vw, 550px);
     }
 
+    .spotify { --brand: #1ed760; }
+    .youtube { --brand: #ff0033; }
+    .bandcamp { --brand: #1da0c3; }
+
     .music-links a {
-      display: grid;
-      place-items: center;
-      min-height: 50px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      border: 1px solid var(--brand);
       border-radius: 999px;
-      background: rgba(2, 5, 8, 0.65);
+      background: #000;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.35);
       color: white;
-      font-size: 1rem;
-      font-weight: 600;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
       text-decoration: none;
     }
 
     .music-links a:hover,
     .music-links a:focus-visible {
-      background: white;
-      color: #020508;
+      box-shadow: 0 0 0 2px var(--brand);
     }
 
     .music-links a:focus-visible {
@@ -198,9 +205,30 @@
   </div>
 
   <nav class="music-links" aria-label="Music platforms">
-    <a href="https://open.spotify.com/artist/52MK6J2rZtudor6e3MljRH?si=3ahhUzDgTTOyffUuF_iAjQ&amp;utm_source=copy-link">Spotify</a>
-    <a href="https://youtube.com/@charlesmdaniel?si=GdU57_X5N8Y7HZk1">YouTube</a>
-    <a href="https://cmdaniel.bandcamp.com">BandCamp</a>
+    <a class="spotify" href="https://open.spotify.com/artist/52MK6J2rZtudor6e3MljRH?si=3ahhUzDgTTOyffUuF_iAjQ&amp;utm_source=copy-link">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="12" fill="#1ed760"/>
+        <g fill="none" stroke="#000" stroke-linecap="round">
+          <path d="M4.65 8.45C9 7.1 15.1 7.55 19.15 9.85" stroke-width="2.25"/>
+          <path d="M5.6 12.1C9.4 10.95 14.25 11.3 17.7 13.35" stroke-width="1.85"/>
+          <path d="M6.4 15.55C9.85 14.6 13.5 14.7 16.35 16.45" stroke-width="1.55"/>
+        </g>
+      </svg>
+      Spotify
+    </a>
+    <a class="youtube" href="https://youtube.com/@charlesmdaniel?si=GdU57_X5N8Y7HZk1">
+      <svg width="31" height="22" viewBox="0 0 28 20" aria-hidden="true">
+        <path fill="#ff0033" d="M27.42 3.12A3.53 3.53 0 0 0 24.95.62C22.77 0 14 0 14 0S5.23 0 3.05.62A3.53 3.53 0 0 0 .58 3.12C0 5.33 0 10 0 10s0 4.67.58 6.88a3.53 3.53 0 0 0 2.47 2.5C5.23 20 14 20 14 20s8.77 0 10.95-.62a3.53 3.53 0 0 0 2.47-2.5C28 14.67 28 10 28 10s0-4.67-.58-6.88Z"/>
+        <path fill="white" d="M11.2 5.8v8.4l7.3-4.2Z"/>
+      </svg>
+      YouTube
+    </a>
+    <a class="bandcamp" href="https://cmdaniel.bandcamp.com">
+      <svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true">
+        <path fill="#1da0c3" d="M0 19 9.6 1H30l-9.6 18Z"/>
+      </svg>
+      BandCamp
+    </a>
   </nav>
 </body>
 </html>
